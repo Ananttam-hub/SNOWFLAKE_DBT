@@ -1,0 +1,17 @@
+
+
+WITH BIKE AS (
+
+SELECT 
+START_STATION_ID AS STATION_ID,
+START_STATION_NAME AS STATION_NAME,
+START_LAT AS STATION_LAT,
+START_LNG AS STATION_LNG
+FROM {{ source('demo', 'bike_stage') }}
+where started_at != 'started_at'
+
+)
+
+SELECT *
+
+FROM BIKE
